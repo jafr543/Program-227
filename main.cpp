@@ -2,29 +2,25 @@
 
 using namespace std;
 
-class clsEmployee
+class clsPerson
 {
 private:
   int _ID;
   string _FirstName;
   string _LastName;
-  string _Title;
   string _Email;
   string _Phone;
-  int _Salary;
-  string _Department;
 
 public:
-    clsEmployee(int ID, string FirstName, string LastName, string Title, string Email, string Phone, int Salary, string Department)
+
+    clsPerson(int ID, string FirstName, string LastName, string Email, string Phone)
     {
        _ID = ID;
        _FirstName = FirstName;
        _LastName = LastName;
-       _Title = Title;
        _Email  = Email;
        _Phone = Phone;
-       _Salary = Salary;
-       _Department = Department;
+
     }
 
     int GetID()
@@ -57,16 +53,6 @@ public:
         return _FirstName + " " + _LastName;
     }
 
-    void setTitle(string Title)
-    {
-        _Title = Title;
-    }
-
-    string GetTitle()
-    {
-        return _Title;
-    }
-
     void setEmail(string Email)
     {
         _Email = Email;
@@ -87,7 +73,61 @@ public:
        return _Phone;
    }
 
-   void setSalary(int Salary)
+    void Printinfo()
+    {
+
+        cout << "\n\n=================================\n\n";
+        cout << "ID        : " << _ID;
+        cout << "\nFirst Name: " << _FirstName;
+        cout << "\nLast Name : " << _LastName;
+        cout << "\nEmail     : " << _Email;
+        cout << "\nPhone     : " << _Phone;
+    }
+
+    void sendEmail(string Subject, string Body)
+    {
+        cout << "\n\nThe Following Massage sent successfully to Email : " << _Email << endl;
+        cout << "Subject: " << Subject << endl;
+        cout << "Body: " << Body << endl;
+    }
+
+    void sendSMS(string Message)
+    {
+        cout << "\n\nThe Following Massage sent successfully to Phone: " << _Phone << endl;
+        cout << Message;
+    }
+};
+
+
+class clsEmployee : public clsPerson
+{
+private:
+  string _Title;
+  int _Salary;
+  string _Department;
+
+public:
+
+    clsEmployee(int ID, string FirstName, string LastName, string Email, string Phone, string Title, string Department, int Salary)
+    : clsPerson(ID, FirstName, LastName, Email, Phone)
+        {
+            _Title = Title;
+            _Department = Department;
+            _Salary = Salary;
+
+        }
+
+    void setTitle(string Title)
+    {
+        _Title = Title;
+    }
+
+    string GetTitle()
+    {
+        return _Title;
+    }
+
+       void setSalary(int Salary)
    {
        _Salary = Salary;
    }
@@ -107,46 +147,52 @@ public:
        return _Department;
    }
 
-    void PrintPersoninfo()
-    {
+   void Printinfo()
+   {
+      clsPerson::Printinfo();
+      cout << "\nTitle     : " << _Title;
+      cout << "\nDepartment: " << _Department;
+      cout << "\nSalary    : " << _Salary;
 
-        cout << "\n\n=================================\n\n";
-        cout << "ID        : " << _ID;
-        cout << "\nFirst Name: " << _FirstName;
-        cout << "\nLast Name : " << _LastName;
-        cout << "\nTitle     : " << _Title;
-        cout << "\nEmail     : " << _Email;
-        cout << "\nPhone     : " << _Phone;
-        cout << "\nSalary    : " << _Salary;
-        cout << "\nDepartment: " << _Department;
-        cout << "\n\n==================================\n\n";
-    }
-
-    void sendEmail(string Subject, string Body)
-    {
-        cout << "\n\nThe Following Massage sent successfully to Email : " << _Email << endl;
-        cout << "Subject: " << Subject << endl;
-        cout << "Body: " << Body << endl;
-    }
-
-    void sendSMS(string Message)
-    {
-        cout << "\n\nThe Following Massage sent successfully to Phone: " << _Phone << endl;
-        cout << Message;
-    }
+   }
 };
 
+class clsDeveloper : public clsEmployee
+{
+    string _MainProgrammingLanguage;
+
+public:
+    clsDeveloper (int ID, string FirstName, string LastName, string Email, string Phone, string Title, string Department, int Salary, string MainProgrammingLanguage)
+    : clsEmployee(ID, FirstName, LastName, Email, Phone, Title, Department, Salary)
+
+    {
+        _MainProgrammingLanguage = MainProgrammingLanguage;
+    }
+
+    void setProgrammingLanguage(string ProgrammingLanguage)
+   {
+       _MainProgrammingLanguage = ProgrammingLanguage;
+   }
+
+   string GetProgrammingLanguage()
+   {
+       return _MainProgrammingLanguage;
+   }
+
+   void Printinfo()
+   {
+       clsEmployee::Printinfo();
+      cout << "\nPlanguage : " << _MainProgrammingLanguage;
+      cout << "\n\n==================================\n\n";
+   }
+};
 int main()
 {
-    clsEmployee Employee1(10, "Jafr", "Jaber", "Ardaye", "jafr@gmail.com", "00987978", 5000, "CyberSecurity");
-    Employee1.PrintPersoninfo();
+    clsDeveloper Developer(10, "jafr", "Jaber", "Jafr@gmail.com", "078999999", "Ardaye", "cybersecurity", 10000, "C++");
 
-    Employee1.sendEmail("Hi","How are you?");
-    Employee1.sendSMS("How are You?");
+    Developer.Printinfo();
 
-    clsEmployee Employee2(23, "Noor", "Jaber" , "Ardaye", "Noor@gmail.com", "099887766", 100000, "CivilenEnginer");
-    Employee2.PrintPersoninfo();
+    Developer.sendSMS("Hi Future Me!");
 
-    Employee2.sendEmail("Talk with old friend ", "How are you doing today?\n everything gos will?");
  system("pause>0");
 }
