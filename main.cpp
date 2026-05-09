@@ -2,7 +2,7 @@
 
 using namespace std;
 
-class clsPerson
+class clsEmployee
 {
 private:
   int _ID;
@@ -15,7 +15,7 @@ private:
   string _Department;
 
 public:
-    clsPerson(int ID, string FirstName, string LastName, string Title, string Email, string Phone, int Salary, string Department)
+    clsEmployee(int ID, string FirstName, string LastName, string Title, string Email, string Phone, int Salary, string Department)
     {
        _ID = ID;
        _FirstName = FirstName;
@@ -138,15 +138,15 @@ public:
 
 int main()
 {
-    clsPerson Person1(10, "Jafr", "Jaber", "Ardaye", "jafr@gmail.com", "00987978", 5000, "CyberSecurity");
-    Person1.PrintPersoninfo();
+    clsEmployee Employee1(10, "Jafr", "Jaber", "Ardaye", "jafr@gmail.com", "00987978", 5000, "CyberSecurity");
+    Employee1.PrintPersoninfo();
 
-    Person1.sendEmail("Hi","How are you?");
-    Person1.sendSMS("How are You?");
+    Employee1.sendEmail("Hi","How are you?");
+    Employee1.sendSMS("How are You?");
 
-    clsPerson Person2(23, "Noor", "Jaber" , "Ardaye", "Noor@gmail.com", "099887766", 100000, "CivilenEnginer");
-    Person2.PrintPersoninfo();
+    clsEmployee Employee2(23, "Noor", "Jaber" , "Ardaye", "Noor@gmail.com", "099887766", 100000, "CivilenEnginer");
+    Employee2.PrintPersoninfo();
 
-    Person2.sendEmail("Talk with old friend ", "How are you doing today?\n everything gos will?");
+    Employee2.sendEmail("Talk with old friend ", "How are you doing today?\n everything gos will?");
  system("pause>0");
 }
